@@ -60,10 +60,12 @@ construct_sigma_matrix_l1 <- function(Y, X_bs, Q_hat_mat, tau_grid, x_bs, h) {
   Sigma
 }
 
-cv_select_K_series <- function(Y, X, K_grid, L = 5, h, p, degree) {
+cv_select_K_series <- function(Y, X, K_grid, L = 5, h, p, degree, seed = NULL) {
   if (is.vector(X)) X <- matrix(X, ncol = ncol(as.matrix(X)))
   n <- length(Y)
-  set.seed(1L)
+  if (!is.null(seed)) {
+    set.seed(seed)
+  }
   folds <- sample(rep(seq_len(L), length.out = n))
   MSE_mat <- matrix(NA_real_, nrow = L, ncol = length(K_grid))
 
@@ -108,10 +110,12 @@ cv_select_K_series <- function(Y, X, K_grid, L = 5, h, p, degree) {
   list(K_opt = K_opt, avg_MSE = avg_MSE, MSE_mat = MSE_mat)
 }
 
-cv_select_K_series_l1 <- function(Y, X, K_grid, L = 5, h, p, degree) {
+cv_select_K_series_l1 <- function(Y, X, K_grid, L = 5, h, p, degree, seed = NULL) {
   if (is.vector(X)) X <- matrix(X, ncol = ncol(as.matrix(X)))
   n <- length(Y)
-  set.seed(1L)
+  if (!is.null(seed)) {
+    set.seed(seed)
+  }
   folds <- sample(rep(seq_len(L), length.out = n))
   MSE_mat <- matrix(NA_real_, nrow = L, ncol = length(K_grid))
 

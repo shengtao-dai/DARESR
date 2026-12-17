@@ -9,9 +9,8 @@
 #' `K_grid` by `L`-fold cross-validation.
 #'
 #' The bandwidth used for the covariance estimate is
-#' \eqn{h = c_{band} \, n^{-1/5}}. Cross-validation folds are drawn after
-#' `set.seed(1)`, so results are reproducible, but the global random number
-#' generator is reset.
+#' \eqn{h = c_{band} \, n^{-1/5}}. Cross-validation folds are drawn at random,
+#' so pass `seed` (or call [set.seed()] beforehand) for reproducible results.
 #'
 #' @param Y Numeric response vector of length n.
 #' @param X Numeric matrix or data frame of covariates (n x d).
@@ -22,6 +21,9 @@
 #' @param c_band Numeric scalar, the bandwidth constant.
 #' @param K_grid Integer vector of candidate numbers of quantiles K.
 #' @param L Integer, number of cross-validation folds.
+#' @param seed Optional integer passed to [set.seed()] before the
+#'   cross-validation folds are drawn. The default `NULL` leaves the random
+#'   number generator untouched.
 #' @return A list with
 #'   * `m_hat_series_eq`: the estimate of \eqn{m(x_0)};
 #'   * `cov_hat_series_eq`: its estimated standard error;
@@ -38,7 +40,7 @@
 #'                           K_grid = c(1, 3), L = 2)
 #' res$m_hat_series_eq  # true value is 0.5
 #' @export
-series_eq_estimate <- function(Y, X, x0, p, degree, c_band = 1.0, K_grid, L = 5) {
+series_eq_estimate <- function(Y, X, x0, p, degree, c_band = 1.0, K_grid, L = 5, seed = NULL) {
   if (is.vector(X)) X <- matrix(X, ncol = length(x0))
   
   n <- nrow(X)
@@ -49,7 +51,7 @@ series_eq_estimate <- function(Y, X, x0, p, degree, c_band = 1.0, K_grid, L = 5)
   X_bs  <- construct_bs_given_knots(X,                p, degree, knots_info)
   x0_bs <- construct_bs_given_knots(matrix(x0, 1L),   p, degree, knots_info)
   
-  cv_result <- cv_select_K_series(Y, X, K_grid, L, h, p, degree)
+  cv_result <- cv_select_K_series(Y, X, K_grid, L, h, p, degree, seed = seed)
   K_opt <- cv_result$K_opt
   if (K_opt < 1L) stop("cv_select_K_series must return K_opt >= 1.")
   

@@ -4,7 +4,7 @@
 \alias{series_eq_estimate}
 \title{Distributionally adaptive regression estimator (series expansion)}
 \usage{
-series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5)
+series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5, seed = NULL)
 }
 \arguments{
 \item{Y}{Numeric response vector of length n.}
@@ -23,6 +23,10 @@ series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5)
 \item{K_grid}{Integer vector of candidate numbers of quantiles K.}
 
 \item{L}{Integer, number of cross-validation folds.}
+
+\item{seed}{Optional integer passed to \code{\link[=set.seed]{set.seed()}} before the
+cross-validation folds are drawn. The default \code{NULL} leaves the random
+number generator untouched.}
 }
 \value{
 A list with
@@ -44,9 +48,8 @@ asymptotic covariance matrix of the K quantile estimates. K is chosen from
 }
 \details{
 The bandwidth used for the covariance estimate is
-\eqn{h = c_{band} \, n^{-1/5}}. Cross-validation folds are drawn after
-\code{set.seed(1)}, so results are reproducible, but the global random number
-generator is reset.
+\eqn{h = c_{band} \, n^{-1/5}}. Cross-validation folds are drawn at random,
+so pass \code{seed} (or call \code{\link[=set.seed]{set.seed()}} beforehand) for reproducible results.
 }
 \examples{
 set.seed(123)
