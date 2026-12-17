@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DARESR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,10 @@
       <small>Source: <a href="https://github.com/shengtao-dai/DARESR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.2" id="daresr-012">DARESR 0.1.2<a class="anchor" aria-label="anchor" href="#daresr-012"></a></h2>
+<ul><li>Functions no longer call <code>set.seed(1)</code> internally. series_eq_estimate() gains an optional <code>seed</code> argument (default <code>NULL</code>, which leaves the random number generator untouched) for reproducible cross-validation folds.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="daresr-011">DARESR 0.1.1<a class="anchor" aria-label="anchor" href="#daresr-011"></a></h2>
 <ul><li>Fixed the confidence interval returned by <code><a href="../reference/series_eq_estimate.html">series_eq_estimate()</a></code>: it is now the estimate -/+ 1.96 standard errors (it previously used 1.96 divided by the standard error, so its width grew with the sample size).</li>

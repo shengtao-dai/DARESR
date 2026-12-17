@@ -19,7 +19,7 @@ K_grid by L-fold cross-validation."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">DARESR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@ asymptotic covariance matrix of the K quantile estimates. K is chosen from
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">series_eq_estimate</span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span>, <span class="va">x0</span>, <span class="va">p</span>, <span class="va">degree</span>, c_band <span class="op">=</span> <span class="fl">1</span>, <span class="va">K_grid</span>, L <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">series_eq_estimate</span><span class="op">(</span><span class="va">Y</span>, <span class="va">X</span>, <span class="va">x0</span>, <span class="va">p</span>, <span class="va">degree</span>, c_band <span class="op">=</span> <span class="fl">1</span>, <span class="va">K_grid</span>, L <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -96,6 +96,12 @@ asymptotic covariance matrix of the K quantile estimates. K is chosen from
 <dt id="arg-l">L<a class="anchor" aria-label="anchor" href="#arg-l"></a></dt>
 <dd><p>Integer, number of cross-validation folds.</p></dd>
 
+
+<dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
+<dd><p>Optional integer passed to <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> before the
+cross-validation folds are drawn. The default <code>NULL</code> leaves the random
+number generator untouched.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -107,9 +113,8 @@ interval, <code>m_hat_series_eq</code> -/+ 1.96 * <code>cov_hat_series_eq</code>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The bandwidth used for the covariance estimate is
-\(h = c_{band} \, n^{-1/5}\). Cross-validation folds are drawn after
-<code>set.seed(1)</code>, so results are reproducible, but the global random number
-generator is reset.</p>
+\(h = c_{band} \, n^{-1/5}\). Cross-validation folds are drawn at random,
+so pass <code>seed</code> (or call <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> beforehand) for reproducible results.</p>
     </div>
     <div class="section level2">
     <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>

@@ -1,5 +1,12 @@
 # Changelog
 
+## DARESR 0.1.2
+
+- Functions no longer call `set.seed(1)` internally.
+  series_eq_estimate() gains an optional `seed` argument (default
+  `NULL`, which leaves the random number generator untouched) for
+  reproducible cross-validation folds.
+
 ## DARESR 0.1.1
 
 - Fixed the confidence interval returned by

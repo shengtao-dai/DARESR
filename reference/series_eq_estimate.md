@@ -12,7 +12,7 @@ matrix of the K quantile estimates. K is chosen from `K_grid` by
 ## Usage
 
 ``` r
-series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5)
+series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5, seed = NULL)
 ```
 
 ## Arguments
@@ -50,6 +50,13 @@ series_eq_estimate(Y, X, x0, p, degree, c_band = 1, K_grid, L = 5)
 
   Integer, number of cross-validation folds.
 
+- seed:
+
+  Optional integer passed to
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) before the
+  cross-validation folds are drawn. The default `NULL` leaves the random
+  number generator untouched.
+
 ## Value
 
 A list with
@@ -64,9 +71,9 @@ A list with
 ## Details
 
 The bandwidth used for the covariance estimate is \\h = c\_{band} \\
-n^{-1/5}\\. Cross-validation folds are drawn after `set.seed(1)`, so
-results are reproducible, but the global random number generator is
-reset.
+n^{-1/5}\\. Cross-validation folds are drawn at random, so pass `seed`
+(or call [`set.seed()`](https://rdrr.io/r/base/Random.html) beforehand)
+for reproducible results.
 
 ## References
 
